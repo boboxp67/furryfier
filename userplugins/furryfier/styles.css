@@ -1,0 +1,83 @@
+/* Styles injectes par Furryfier via ?managed */
+
+.vc-furry-tag {
+    display: inline-block;
+    margin-top: 2px;
+    margin-bottom: 2px;
+    padding: 1px 7px;
+    border-radius: 8px;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--furry-honey, #ffc978);
+    background: rgba(255, 140, 66, 0.12);
+    border: 1px solid rgba(255, 140, 66, 0.25);
+    user-select: none;
+    pointer-events: none;
+}
+
+.vc-furry-paw-mark {
+    margin-left: 6px;
+    user-select: none;
+    filter: drop-shadow(0 0 5px rgba(255, 140, 66, 0.55));
+}
+
+/* Pluie de pattes (commande /pawrain) */
+.vc-furry-rain {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.vc-furry-rain-paw {
+    position: absolute;
+    top: -12%;
+    font-size: 26px;
+    opacity: 0;
+    animation-name: vc-furry-fall;
+    animation-timing-function: linear;
+    animation-fill-mode: forwards;
+    will-change: transform, opacity;
+}
+
+@keyframes vc-furry-fall {
+    0%   { transform: translateY(0) rotate(0deg); opacity: 0; }
+    10%  { opacity: 0.9; }
+    90%  { opacity: 0.9; }
+    100% { transform: translateY(115vh) rotate(360deg); opacity: 0; }
+}
+
+/* Oreilles sur les avatars (optionnel) */
+.vc-furry-ears [class*="avatar"] {
+    position: relative !important;
+    overflow: visible !important;
+}
+
+.vc-furry-ears [class*="avatar"]::before,
+.vc-furry-ears [class*="avatar"]::after {
+    content: "";
+    position: absolute;
+    top: -10px;
+    width: 0;
+    height: 0;
+    border-left: 10px solid transparent;
+    border-right: 10px solid transparent;
+    border-bottom: 22px solid var(--furry-orange, #ff8c42);
+    z-index: 2;
+    pointer-events: none;
+    filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.35));
+}
+
+.vc-furry-ears [class*="avatar"]::before { left: 1px; transform: rotate(-22deg); }
+.vc-furry-ears [class*="avatar"]::after  { right: 1px; transform: rotate(22deg); }
+
+/* Curseur empreinte (optionnel) */
+.vc-furry-cursor,
+.vc-furry-cursor * {
+    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cg fill='%23ff8c42' stroke='%232a1a12' stroke-width='1.5'%3E%3Cellipse cx='9' cy='10' rx='3.5' ry='5'/%3E%3Cellipse cx='17' cy='7' rx='3.5' ry='5.5'/%3E%3Cellipse cx='25' cy='10' rx='3.5' ry='5'/%3E%3Cellipse cx='27' cy='18' rx='3' ry='4.5'/%3E%3Cellipse cx='5' cy='18' rx='3' ry='4.5'/%3E%3Cpath d='M16 16c-5 0-9 4-9 8 0 3 4 5 9 5s9-2 9-5c0-4-4-8-9-8z'/%3E%3C/g%3E%3C/svg%3E") 16 16, auto !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .vc-furry-rain-paw { animation-duration: 0.01ms !important; }
+}
